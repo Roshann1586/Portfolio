@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of S Roshan, an Electronics and Communication Engineering student interested in embedded systems, cybersecurity and DSA.">
+  <title>S Roshan — ECE Student & Builder</title>
+  <style>
+    /* =========================================================
+       QUICK CUSTOMISATION
+       Change the colours below to restyle the whole website.
+       ========================================================= */
+    :root {
+      --paper: #f4f1e9;
+      --surface: #fffdf8;
+      --ink: #252720;
+      --muted: #686b60;
+      --line: #d9d5c9;
+      --accent: #a24f35;       /* muted terracotta, not a blue tech theme */
+      --accent-dark: #773923;
+      --olive: #777b58;
+      --max-width: 1080px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .wrap { width: min(var(--max-width), calc(100% - 44px)); margin: 0 auto; }
+
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(244, 241, 233, .94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .nav {
+      min-height: 68px; display: flex; align-items: center;
+      justify-content: space-between; gap: 24px;
+    }
+    .brand {
+      text-decoration: none; font-family: Georgia, serif;
+      font-size: 1.25rem; font-weight: 700; letter-spacing: -.03em;
+    }
+    .brand span { color: var(--accent); }
+    nav { display: flex; gap: 24px; flex-wrap: wrap; }
+    nav a {
+      text-decoration: none; font-size: .88rem; color: var(--muted);
+      transition: color .2s;
+    }
+    nav a:hover { color: var(--accent); }
+
+    .hero { padding: 100px 0 88px; border-bottom: 1px solid var(--line); }
+    .eyebrow {
+      color: var(--accent); text-transform: uppercase; letter-spacing: .16em;
+      font-size: .75rem; font-weight: 700;
+    }
+    h1 {
+      max-width: 850px; margin: 18px 0 20px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3rem, 8vw, 6.3rem); line-height: .99;
+      letter-spacing: -.055em; font-weight: 500;
+    }
+    h1 em { color: var(--accent); font-weight: 400; }
+    .intro { max-width: 660px; color: var(--muted); font-size: 1.12rem; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+    .button {
+      display: inline-block; padding: 11px 18px; border: 1px solid var(--ink);
+      text-decoration: none; font-size: .9rem; transition: .2s;
+    }
+    .button.primary { background: var(--ink); color: var(--surface); }
+    .button:hover { transform: translateY(-2px); }
+    .button.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+
+    section { padding: 76px 0; border-bottom: 1px solid var(--line); }
+    .section-head {
+      display: grid; grid-template-columns: 190px 1fr; gap: 30px; margin-bottom: 34px;
+    }
+    .section-number { color: var(--accent); font-size: .8rem; letter-spacing: .12em; }
+    h2 {
+      margin: 0; font: 500 clamp(2rem, 4vw, 3rem)/1.1 Georgia, serif;
+      letter-spacing: -.035em;
+    }
+    .section-lead { color: var(--muted); max-width: 680px; margin: 12px 0 0; }
+    .about-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 50px; }
+    .about-copy p { margin-top: 0; color: var(--muted); }
+    .note {
+      padding: 24px; background: var(--surface); border: 1px solid var(--line);
+      border-top: 3px solid var(--olive);
+    }
+    .note strong { display: block; font: 1.2rem Georgia, serif; margin-bottom: 8px; }
+    .note p { color: var(--muted); margin: 0; font-size: .94rem; }
+
+    .focus-grid, .project-grid, .skill-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+    }
+    .focus-card, .project-card, .skill-card {
+      background: var(--surface); border: 1px solid var(--line); padding: 24px;
+    }
+    .focus-card small, .project-card small {
+      color: var(--accent); text-transform: uppercase; letter-spacing: .12em;
+      font-size: .7rem; font-weight: 700;
+    }
+    h3 { font: 1.35rem Georgia, serif; margin: 9px 0; }
+    .focus-card p, .project-card p, .skill-card p { color: var(--muted); margin: 0; font-size: .94rem; }
+    .project-card { display: flex; flex-direction: column; min-height: 245px; }
+    .project-card .tags { margin-top: auto; padding-top: 22px; display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag {
+      font-size: .72rem; color: var(--muted); border: 1px solid var(--line);
+      padding: 4px 8px; border-radius: 2px;
+    }
+    .project-link { margin-top: 15px; color: var(--accent-dark); font-size: .88rem; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .skill-grid { grid-template-columns: repeat(3, 1fr); }
+    .skill-card h3 { font-size: 1.1rem; }
+    .learning {
+      padding: 24px 28px; background: #e9e6da; border-left: 3px solid var(--accent);
+      max-width: 760px;
+    }
+    .learning p { color: var(--muted); margin: 6px 0 0; }
+
+    .contact-panel {
+      background: var(--ink); color: var(--surface); padding: 42px;
+      display: flex; align-items: end; justify-content: space-between; gap: 30px;
+    }
+    .contact-panel h2 { max-width: 570px; }
+    .contact-panel p { color: #c6c4b9; max-width: 520px; }
+    .contact-panel .button { border-color: #c6c4b9; color: var(--surface); white-space: nowrap; }
+    footer { padding: 24px 0 34px; color: var(--muted); font-size: .82rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+    @media (max-width: 720px) {
+      .nav { align-items: flex-start; padding: 16px 0; flex-direction: column; gap: 10px; }
+      nav { gap: 14px; }
+      .hero { padding: 72px 0 64px; }
+      .section-head, .about-grid { grid-template-columns: 1fr; gap: 14px; }
+      .focus-grid, .project-grid, .skill-grid { grid-template-columns: 1fr; }
+      .contact-panel { align-items: flex-start; flex-direction: column; padding: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">S Roshan</a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#focus">Interests</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="wrap">
+        <div class="eyebrow">2nd Year · Electronics & Communication Engineering · VIT Chennai</div>
+        <h1>Building at the intersection of <em>hardware</em> and code.</h1>
+        <p class="intro">
+          I'm S Roshan, an ECE student interested in embedded systems, IoT, cybersecurity and DSA.
+          I enjoy learning by building — connecting physical devices, solving algorithmic problems,
+          writing software and understanding how systems work beneath the surface.
+        </p>
+        <div class="hero-actions">
+          <!-- Replace # with your actual profile URLs. -->
+          <a class="button primary" href="#projects">Explore my work</a>
+          <a class="button" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=roshann1511@gmail.com" target="_blank" rel="noopener noreferrer" title="roshann1511@gmail.com">Get in touch</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-number">01 / ABOUT</div>
+          <div>
+            <h2>A little about me.</h2>
+            <p class="section-lead">An engineering student who prefers understanding things by taking them apart, testing ideas and building them again.</p>
+          </div>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>
+              I'm pursuing Electronics and Communication Engineering at VIT Chennai.
+              My interests sit across electronics and software: microcontrollers, connected
+              devices, programming and the security of the systems we build.
+            </p>
+            <p>
+              I am still early in my engineering journey, so this portfolio is also a record
+              of what I'm learning, the projects I'm working on and the problems I want to
+              explore next.
+            </p>
+          </div>
+          <aside class="note">
+            <strong>Current direction</strong>
+            <p>ECE + cybersecurity, with a focus on IoT security, embedded systems, DSA and hardware-aware problem solving.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="focus">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-number">02 / INTERESTS</div>
+          <div>
+            <h2>Areas I'm exploring.</h2>
+            <p class="section-lead">A mix of core electronics and software skills that I keep practicing</p>
+          </div>
+        </div>
+        <div class="focus-grid">
+          <article class="focus-card">
+            <small>01 — Embedded</small>
+            <h3>Embedded systems & IoT</h3>
+            <p>Working with microcontrollers, sensors, actuators and connected devices; learning how hardware and software interact.</p>
+          </article>
+          <article class="focus-card">
+            <small>02 — Security</small>
+            <h3>Cybersecurity</h3>
+            <p>Learning networking, Linux and practical security fundamentals, with a longer-term interest in IoT and hardware security.</p>
+          </article>
+          <article class="focus-card">
+            <small>03 — Software</small>
+            <h3>Programming</h3>
+            <p>Building a foundation in Java, Python and C while improving problem-solving and software design skills.</p>
+          </article>
+          <article class="focus-card">
+            <small>04 — Problem solving</small>
+            <h3>Data structures & algorithms</h3>
+            <p>Practising DSA in Java, strengthening core data structures, algorithmic thinking and problem-solving through coding challenges.</p>
+          </article>
+          <article class="focus-card">
+            <small>05 — Electronics</small>
+            <h3>Electronics & prototyping</h3>
+            <p>Exploring circuits, sensors, digital systems and practical prototypes that solve small, real problems.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-number">03 / SELECTED WORK</div>
+          <div>
+            <h2>Things I've built.</h2>
+            <p class="section-lead">A few hands-on projects from my learning journey.</p>
+          </div>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <small>IoT · ESP32</small>
+            <h3>Voice-controlled home automation</h3>
+            <p>An ESP32-based home automation setup that uses relays and Google Assistant to control connected loads through voice commands.</p>
+            <div class="tags"><span class="tag">ESP32</span><span class="tag">Google Assistant</span><span class="tag">Relays</span><span class="tag">IoT</span></div>
+            <!-- Add your GitHub URL here: <a class="project-link" href="...">View project →</a> -->
+          </article>
+          <article class="project-card">
+            <small>Embedded · Sensors</small>
+            <h3>Pulse monitoring prototype</h3>
+            <p>A pulse-sensor assignment using an ESP32 to read a signal, display a waveform and indicate activity through an LED.</p>
+            <div class="tags"><span class="tag">ESP32</span><span class="tag">ADC</span><span class="tag">Sensors</span></div>
+          </article>
+          <article class="project-card">
+            <small>Hackathon · Software</small>
+            <h3>CryptoGuide</h3>
+            <p>A hackathon project exploring a software-based crypto guidance concept. Built as a team project and presented during the event.</p>
+            <div class="tags"><span class="tag">Hackathon</span><span class="tag">Software</span></div>
+            <a class="project-link" href="https://github.com/Roshann1586/CryptoGuide" target="_blank" rel="noopener">View repository ↗</a>
+          </article>
+          <article class="project-card">
+            <small>Learning project · Java</small>
+            <h3>Multithreaded chat application</h3>
+            <p>A Linux-based Java chat application in progress, focused on networking, sockets, threads and concurrency.</p>
+            <div class="tags"><span class="tag">Java</span><span class="tag">Networking</span><span class="tag">Linux</span></div>
+          </article>
+          <article class="project-card">
+            <small>Python · AI routing</small>
+            <h3>AI Selector</h3>
+            <p>A Python tool (CLI and Streamlit) that classifies prompts and routes them across free Gemini, Groq and Cloudflare models with automatic fallback, compare mode and usage logging.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Gemini</span><span class="tag">Groq</span><span class="tag">Cloudflare</span><span class="tag">Streamlit</span></div>
+          </article>
+          <article class="project-card">
+            <small>Arduino · Probability · Sensors</small>
+            <h3>Markov Chain-Based Motion Predictor Using a PIR Sensor</h3>
+            <p>An Arduino Uno and PIR sensor proof of concept that models motion readings as a two-state Markov chain, displaying next-step motion probability via LEDs.</p>
+            <div class="tags"><span class="tag">Arduino Uno</span><span class="tag">PIR Sensor</span><span class="tag">Markov Chain</span><span class="tag">Python</span></div>
+          </article>
+          <article class="project-card">
+            <small>Embedded systems · Cryptography</small>
+            <h3>Cryptographic Solver</h3>
+            <p>A Raspberry Pi Pico 2 cryptography demonstrator supporting Morse, Base64, Caesar, ROT13/ROTx and 64-bit RSA via serial or analog audio input, with PuTTY output and piezo buzzer feedback.</p>
+            <div class="tags"><span class="tag">Raspberry Pi Pico 2</span><span class="tag">C/C++</span><span class="tag">RSA</span><span class="tag">Cryptography</span></div>
+            <a class="project-link" href="https://github.com/patilsoham282/Cryptographic-Solver/tree/main" target="_blank" rel="noopener">View repository ↗</a>
+          </article>
+          <article class="project-card">
+            <small>Computer vision · Machine learning</small>
+            <h3>Vision-Based Gesture Recognition System</h3>
+            <p>A real-time hand gesture system using MediaPipe and a Random Forest classifier (98.5% accuracy on four gestures) to trigger desktop actions and control an ESP32 over USB serial.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">MediaPipe</span><span class="tag">Random Forest</span><span class="tag">ESP32</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-number">04 / TOOLKIT</div>
+          <div>
+            <h2>Skills & tools.</h2>
+            <p class="section-lead">A developing toolkit. The labels below intentionally distinguish working knowledge from areas I'm still learning.</p>
+          </div>
+        </div>
+        <div class="skill-grid">
+          <div class="skill-card">
+            <h3>Programming</h3>
+            <p>Java · Python · C (learning)</p>
+          </div>
+          <div class="skill-card">
+            <h3>DSA</h3>
+            <p>Data structures &amp; algorithms in Java · Problem solving</p>
+          </div>
+          <div class="skill-card">
+            <h3>Hardware</h3>
+            <p>ESP32 · Arduino-style prototyping · Sensors · Relays</p>
+          </div>
+          <div class="skill-card">
+            <h3>Developer tools</h3>
+            <p>Git · GitHub · VS Code · IntelliJ IDEA</p>
+          </div>
+          <div class="skill-card">
+            <h3>Operating systems</h3>
+            <p>Linux (Ubuntu) · Windows</p>
+          </div>
+          <div class="skill-card">
+            <h3>Currently learning</h3>
+            <p>Programming · Networking · Cybersecurity fundamentals</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="now">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-number">05 / RIGHT NOW</div>
+          <div>
+            <h2>Learning in progress.</h2>
+            
+          </div>
+        </div>
+        <div class="learning">
+          <strong>My current focus</strong>
+          <p>Strengthening DSA, practising cybersecurity in controlled learning labs, and exploring how security applies to embedded and IoT devices.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-panel">
+          <div>
+            <div class="eyebrow" style="color:#d79a7e">06 / CONTACT</div>
+            <h2>Have a project, idea or opportunity?</h2>
+            <p>I'm open to connecting with people working in electronics, embedded systems and cybersecurity.</p>
+          </div>
+          <a class="button" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=roshann1511@gmail.com" target="_blank" rel="noopener noreferrer" title="roshann1511@gmail.com">Email me ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> S Roshan</span>
+      
+      <!-- Replace each placeholder URL with your own profile/contact details. Leave the phone link out if you do not want it public. -->
+      <span>
+        <a href="https://www.linkedin.com/in/s-roshan-30309b38a/" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+        <a href="https://github.com/Roshann1586" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=roshann1511@gmail.com" target="_blank" rel="noopener noreferrer" title="roshann1511@gmail.com">Email</a> ·
+        <a href="https://leetcode.com/u/Roshann1511/" target="_blank" rel="noopener noreferrer">LeetCode</a> ·
+        <a href="https://tryhackme.com/p/roshann1511" target="_blank" rel="noopener noreferrer">TryHackMe</a>
+        <!-- Optional: <a href="tel:+91XXXXXXXXXX">Phone</a> -->
+      </span>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
